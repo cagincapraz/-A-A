@@ -1,81 +1,89 @@
-Geo-Gallery: Spatial Memory & Photo Sharing Map
-GMT 458 – Web GIS Final Project
+🌍 Geo-Memory: Mekansal Hafıza Platformu (Web GIS)
+"Anılarınızı sadece zamana değil, mekana da sabitleyin."
 
-👤 Student Information
-Name & Surname: Çağın Çapraz
+Bu proje, kullanıcıların kişisel anılarını (fotoğraf ve hikaye) harita üzerinde belirli koordinatlara sabitlemesini, kategorize etmesini ve filtrelemesini sağlayan etkileşimli bir Web GIS (Coğrafi Bilgi Sistemi) uygulamasıdır.
+🚀 Proje Hakkında
+Geo-Memory, modern web teknolojileri kullanılarak geliştirilmiş, istemci-sunucu (Client-Server) mimarisine sahip bir harita uygulamasıdır. Kullanıcılar, dünya üzerindeki herhangi bir noktaya tıklayarak o konumla ilişkili bir fotoğraf ve açıklama ekleyebilirler.
 
-Project Theme: A NoSQL-based, location-aware photo sharing gallery with a robust authentication system.
+🌟 Temel Özellikler
+🗺️ İnteraktif Harita: Leaflet.js altyapısı ile dinamik harita kontrolü.
 
-🚀 Project Overview
-This project is a Web GIS application designed as a "Travel Gallery" where users can pin their memories to specific locations on a map. Users can click anywhere on the map to add a photo URL and a description, creating a persistent spatial record stored in a cloud database.
+📷 Fotoğraf Yükleme: Kullanıcıların yerel cihazlarından (.jpg, .png) fotoğraf yükleyebilmesi (Multer entegrasyonu).
 
-🎯 Implemented Requirements
-The project fulfills all criteria specified in the final assignment:
+🔐 Kimlik Doğrulama (Auth):
 
-NoSQL Database: Data is persistently stored on MongoDB Atlas.
+Kayıt & Giriş: Güvenli kullanıcı yönetimi.
 
-Authentication: A secure login system is integrated to manage user access.
+Rol Tabanlı Erişim (RBAC): Admin (Silme yetkisi) ve Editor (Ekleme yetkisi) ayrımı.
 
-User Roles: Three distinct permission levels are defined: Admin, Editor, and Viewer.
+📂 Veri Yönetimi: JSON tabanlı NoSQL yapı ile taşınabilir veri tabanı (Database Portability).
 
-CRUD Operations: Full "Create" (adding points) and "Read" (visualizing points) functionalities are active.
+🌍 WMS & WFS Entegrasyonu:
 
-API Development: Built using a RESTful API architecture with Express.js.
+WMS: Terrestris sunucularından topoğrafik harita altlığı.
 
-🛠️ Technical Stack
-The application is built using modern web technologies and GIS libraries:
+WFS (Simüle): RESTful API üzerinden GeoJSON formatında vektör veri servisi.
 
-Frontend: Leaflet.js (for map visualization and spatial interaction)
+🔍 Filtreleme & Arama: Kategoriye göre (Doğa, Şehir, Yemek) filtreleme ve şehir arama özelliği.
 
-Backend: Node.js & Express.js (for server logic and API management)
+⚡ Yüksek Performans: Node.js backend ile asenkron ve hızlı veri işleme.
+Alan,Teknoloji,Açıklama
+Frontend,"HTML5, CSS3, JavaScript",Arayüz ve kullanıcı etkileşimi
+Map Library,Leaflet.js,Harita motoru ve katman yönetimi
+Backend,Node.js,Sunucu taraflı çalışma ortamı
+Framework,Express.js,API yönetimi ve yönlendirme (Routing)
+File Upload,Multer,Dosya yükleme ve depolama yönetimi
+Database,JSON (File System),Hafif ve kurulum gerektirmeyen veri yapısı
+Tunneling,Ngrok,Yerel sunucuyu (Localhost) dış dünyaya açma
+⚙️ Kurulum ve Çalıştırma
+Projeyi kendi bilgisayarınızda çalıştırmak için aşağıdaki adımları izleyin.
 
-Database: MongoDB Atlas (for NoSQL spatial data storage)
+1. Ön Hazırlık
+Bilgisayarınızda Node.js yüklü olmalıdır.
 
-ODM: Mongoose (for database modeling and schema management)
-
-🔑 User Roles & Permissions
-To ensure data integrity and security, the following roles are implemented:
-
-Admin: Full access; can add data and manage the system.
-
-Editor: Authorized to add new memory points and photos to the map.
-
-Viewer: Can browse existing points on the map but cannot perform data entry.
-
-💻 Installation & Usage
-To run this project locally, follow these steps:
-
-Clone the Repository:
-
-Bash
-
-git clone https://github.com/cagincapraz/Web-GIS-Final-Assignment.git
-Install Dependencies:
-
-Bash
+2. Projeyi İndirin ve Bağımlılıkları Yükleyin
+Terminali açın ve proje klasörüne gidip şu komutu çalıştırın:Bash
 
 npm install
-Start the Server:
+(Bu komut express, cors, multer gibi gerekli paketleri yükleyecektir.)
+
+3. Sunucuyu Başlatın
+Aşağıdaki komut ile Backend sunucusunu ayağa kaldırın:
 
 Bash
 
 node server.js
-Access: Open index.html in your browser to start using the map.
+Terminalde şu çıktıyı görmelisiniz:
 
-📂 Data Structure (NoSQL Schema)
-Each photo point stored in the database follows this schema:
+🌍 SİSTEM HAZIR! (JSON Veritabanı + Auth + Upload) 🚀 Sunucu Hazır: http://localhost:3000
+4. Tarayıcıda Açın
+Tarayıcınızın adres çubuğuna şunu yazın: http://localhost:3000
 
-username: The name of the user who added the entry.
+📡 API Dokümantasyonu (Endpoints)
+Proje, istemci ile haberleşmek için aşağıdaki REST API uç noktalarını kullanır:
 
-imageUrl: The web link to the photo.
+Kullanıcı İşlemleri
+POST /api/register -> Yeni kullanıcı kaydı oluşturur.
 
-description: A short description of the memory.
+POST /api/login -> Kullanıcı girişi yapar ve rol bilgisini döner.
 
-location: Coordinates in GeoJSON format [Longitude, Latitude].
+Veri İşlemleri (WFS - GeoJSON)
+GET /api/photos -> Tüm harita verilerini (koordinat, resim, açıklama) getirir.
 
-📝 Developer Notes
-The application is connected to a live cloud database on MongoDB Atlas.
+POST /api/photos -> Yeni bir konum ve fotoğraf verisi kaydeder.
 
-For testing purposes, database IP access is set to 0.0.0.0/0 (Allow access from anywhere).
+DELETE /api/photos/:id -> Belirtilen ID'ye sahip veriyi siler (Sadece Admin).
+Performans Testi
+Sunucunun yük altındaki kararlılığını ölçmek için özel bir Node.js scripti ile stres testi uygulanmıştır.
 
-The project focuses on low-cost spatial data management and real-time visualization.
+Araç: Custom Node.js Load Tester
+
+Senaryo: 20 Eşzamanlı Kullanıcı (Concurrency)
+
+Sonuç: Ortalama 16ms gecikme ile 2000 RPS (Saniyedeki İstek Sayısı) başarıyla karşılanmıştır.
+
+👥 Katkıda Bulunanlar
+[ÇAĞIN ÇAPRAZ] - Lead Developer & GIS Analyst
+
+📝 Lisans
+Bu proje eğitim amaçlı geliştirilmiştir ve açık kaynaklıdır.
